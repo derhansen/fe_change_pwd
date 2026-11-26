@@ -148,7 +148,8 @@ class FrontendUserService
             throw new InvalidUserException('The fe_user uid is not a positive number.', 1574102778);
         }
 
-        $tstamp = $frontendUser->user['tstamp'];
+        // A user simulated by the TYPO3 frontend preview (ADMCMD_simUser, admin panel) has no tstamp
+        $tstamp = $frontendUser->user['tstamp'] ?? 0;
         return $this->hashService->hmac('fe_user_' . $userUid . '_' . $tstamp, 'fe_change_pwd');
     }
 
