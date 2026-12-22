@@ -119,10 +119,6 @@
         <source>Valid until</source>
         <target state="final">Gültig bis</target>
       </trans-unit>
-      <trans-unit id="changePasswordCode.email.notice" approved="yes">
-        <source>The change password code can be used multiple times either until the validity date is reached or until the password has been successfully changed.</source>
-        <target state="final">Der Passwortänderungscode kann mehrfach verwendet werden, bis das Gültigkeitsdatum erreicht ist oder bis das Passwort erfolgreich geändert wurde.</target>
-      </trans-unit>
     </body>
   </file>
 </xliff>
