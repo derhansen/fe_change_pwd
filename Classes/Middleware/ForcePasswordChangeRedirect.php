@@ -23,6 +23,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
+use TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication;
 
 /**
  * This middleware redirects the current frontend user to a configured page if the user must change the password
@@ -52,10 +53,10 @@ class ForcePasswordChangeRedirect implements MiddlewareInterface
 
         $siteSettings = $this->settingsService->getSiteSettings($request);
 
-        // Early return if page is excluded from redirect or user is not forced to change the password
+        // Early return if page is excluded from redirect, user is not forced to change the password or just logged in
         if (!$this->frontendUserService->mustChangePassword($request, $frontendUser->user) ||
             $this->pageAccessService->isExcludePage($pageUid, $siteSettings) ||
-            ($request->getQueryParams()['tx_felogin_login']['action'] ?? '') === 'login'
+            $this->isLoginRequest($request, $frontendUser)
         ) {
             return $handler->handle($request);
         }
@@ -94,5 +95,14 @@ class ForcePasswordChangeRedirect implements MiddlewareInterface
         }
 
         return $handler->handle($request);
+    }
+
+    /**
+     * Returns, if the user has been logged in with the current request. The session is only marked as new in the
+     * request it has been created in, so this state can not be influenced by request parameters.
+     */
+    protected function isLoginRequest(ServerRequestInterface $request, FrontendUserAuthentication $frontendUser): bool
+    {
+        return $request->getMethod() === 'POST' && $frontendUser->getSession()->isNew();
     }
 }

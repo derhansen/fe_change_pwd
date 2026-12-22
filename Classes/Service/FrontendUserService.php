@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Derhansen\FeChangePwd\Service;
 
+use Derhansen\FeChangePwd\Exception\ChangePasswordCodeLimitException;
 use Derhansen\FeChangePwd\Exception\InvalidEmailAddressException;
 use Derhansen\FeChangePwd\Exception\InvalidUserException;
 use Derhansen\FeChangePwd\Exception\MissingPasswordHashServiceException;
@@ -148,7 +149,8 @@ class FrontendUserService
             throw new InvalidUserException('The fe_user uid is not a positive number.', 1574102778);
         }
 
-        $tstamp = $frontendUser->user['tstamp'];
+        // A user simulated by the TYPO3 frontend preview (ADMCMD_simUser, admin panel) has no tstamp
+        $tstamp = $frontendUser->user['tstamp'] ?? 0;
         return $this->hashService->hmac('fe_user_' . $userUid . '_' . $tstamp, 'fe_change_pwd');
     }
 
@@ -170,6 +172,11 @@ class FrontendUserService
         $recipientEmail = $frontendUser->user['email'] ?? '';
         if (!GeneralUtility::validEmail($recipientEmail)) {
             throw new InvalidEmailAddressException('Email address of frontend user is not valid');
+        }
+
+        $changePasswordCodeService = GeneralUtility::makeInstance(ChangePasswordCodeService::class);
+        if (!$changePasswordCodeService->getRequestLimiter((int)$frontendUser->user['uid'])->consume()->isAccepted()) {
+            throw new ChangePasswordCodeLimitException('Too many change password codes requested', 1798000001);
         }
 
         $changePasswordCode = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);

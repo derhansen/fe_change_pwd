@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Derhansen\FeChangePwd\Validation\Validator;
 
 use Derhansen\FeChangePwd\Domain\Model\Dto\ChangePassword;
+use Derhansen\FeChangePwd\Service\ChangePasswordCodeService;
 use Derhansen\FeChangePwd\Service\FrontendUserService;
 use Derhansen\FeChangePwd\Service\LocalizationService;
 use Derhansen\FeChangePwd\Service\OldPasswordService;
@@ -34,6 +35,7 @@ class ChangePasswordValidator extends AbstractValidator
     protected SettingsService $settingsService;
     protected LocalizationService $localizationService;
     protected OldPasswordService $oldPasswordService;
+    protected ChangePasswordCodeService $changePasswordCodeService;
     protected EventDispatcherInterface $eventDispatcher;
     protected HashService $hashService;
 
@@ -42,6 +44,7 @@ class ChangePasswordValidator extends AbstractValidator
         $this->settingsService = GeneralUtility::makeInstance(SettingsService::class);
         $this->localizationService = GeneralUtility::makeInstance(LocalizationService::class);
         $this->oldPasswordService = GeneralUtility::makeInstance(OldPasswordService::class);
+        $this->changePasswordCodeService = GeneralUtility::makeInstance(ChangePasswordCodeService::class);
         $this->eventDispatcher = GeneralUtility::makeInstance(EventDispatcherInterface::class);
         $this->hashService = GeneralUtility::makeInstance(HashService::class);
     }
@@ -170,9 +173,14 @@ class ChangePasswordValidator extends AbstractValidator
             return false;
         }
 
+        $attemptLimiter = $this->changePasswordCodeService->getAttemptLimiter(
+            (int)$this->getFrontendUser()->user['uid'],
+            $currentHash
+        );
         if ($currentHash === '' ||
             $expirationTime === 0 ||
             $expirationTime < time() ||
+            !$attemptLimiter->consume()->isAccepted() ||
             !hash_equals($currentHash, $calculatedHash)
         ) {
             $this->addError(
@@ -181,6 +189,8 @@ class ChangePasswordValidator extends AbstractValidator
             );
             return false;
         }
+
+        $attemptLimiter->reset();
 
         return true;
     }
