@@ -75,6 +75,12 @@
             <trans-unit id="changePasswordCodeInvalidEmail.title">
                 <source>Invalid email address</source>
             </trans-unit>
+            <trans-unit id="changePasswordCodeLimitExceeded">
+                <source>You have requested too many change password codes. Please try again later.</source>
+            </trans-unit>
+            <trans-unit id="changePasswordCodeLimitExceeded.title">
+                <source>Too many change password codes requested</source>
+            </trans-unit>
             <trans-unit id="changePasswordCode.email.subject">
                 <source>Your change password code</source>
             </trans-unit>
@@ -91,7 +97,7 @@
                 <source>Valid until</source>
             </trans-unit>
             <trans-unit id="changePasswordCode.email.notice">
-                <source>The change password code can be used multiple times either until the validity date is reached or until the password has been successfully changed.</source>
+                <source>The change password code can be used multiple times until the validity date is reached, the password has been successfully changed or an invalid code has been entered too many times.</source>
             </trans-unit>
         </body>
     </file>
