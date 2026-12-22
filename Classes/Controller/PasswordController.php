@@ -14,6 +14,7 @@ namespace Derhansen\FeChangePwd\Controller;
 use Derhansen\FeChangePwd\Domain\Model\Dto\ChangePassword;
 use Derhansen\FeChangePwd\Event\AfterPasswordUpdatedEvent;
 use Derhansen\FeChangePwd\Event\ModifyUpdatePasswordResponseEvent;
+use Derhansen\FeChangePwd\Exception\ChangePasswordCodeLimitException;
 use Derhansen\FeChangePwd\Exception\InvalidEmailAddressException;
 use Derhansen\FeChangePwd\Service\FrontendUserService;
 use Derhansen\FeChangePwd\Service\SettingsService;
@@ -108,6 +109,12 @@ class PasswordController extends ActionController
             $this->addFlashMessage(
                 LocalizationUtility::translate('changePasswordCodeInvalidEmail', 'FeChangePwd'),
                 LocalizationUtility::translate('changePasswordCodeInvalidEmail.title', 'FeChangePwd'),
+                ContextualFeedbackSeverity::ERROR
+            );
+        } catch (ChangePasswordCodeLimitException $exception) {
+            $this->addFlashMessage(
+                LocalizationUtility::translate('changePasswordCodeLimitExceeded', 'FeChangePwd'),
+                LocalizationUtility::translate('changePasswordCodeLimitExceeded.title', 'FeChangePwd'),
                 ContextualFeedbackSeverity::ERROR
             );
         }
