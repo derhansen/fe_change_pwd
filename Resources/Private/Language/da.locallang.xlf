@@ -119,10 +119,6 @@
         <source>Valid until</source>
         <target state="final">Gyldig indtil</target>
       </trans-unit>
-      <trans-unit id="changePasswordCode.email.notice" approved="yes">
-        <source>The change password code can be used multiple times either until the validity date is reached or until the password has been successfully changed.</source>
-        <target state="final">Koden til skift af adgangskode kan bruges flere gange, enten indtil gyldighedsdatoen er nået, eller indtil adgangskoden er blevet ændret.</target>
-      </trans-unit>
     </body>
   </file>
 </xliff>
