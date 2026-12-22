@@ -99,6 +99,14 @@
         <source>Invalid email address</source>
         <target>crwdns298798:0crwdne298798:0</target>
       </trans-unit>
+      <trans-unit id="changePasswordCodeLimitExceeded">
+        <source>You have requested too many change password codes. Please try again later.</source>
+        <target>crwdns423733:0crwdne423733:0</target>
+      </trans-unit>
+      <trans-unit id="changePasswordCodeLimitExceeded.title">
+        <source>Too many change password codes requested</source>
+        <target>crwdns423735:0crwdne423735:0</target>
+      </trans-unit>
       <trans-unit id="changePasswordCode.email.subject">
         <source>Your change password code</source>
         <target>crwdns298800:0crwdne298800:0</target>
@@ -120,8 +128,8 @@
         <target>crwdns298808:0crwdne298808:0</target>
       </trans-unit>
       <trans-unit id="changePasswordCode.email.notice">
-        <source>The change password code can be used multiple times either until the validity date is reached or until the password has been successfully changed.</source>
-        <target>crwdns298810:0crwdne298810:0</target>
+        <source>The change password code can be used multiple times until the validity date is reached, the password has been successfully changed or an invalid code has been entered too many times.</source>
+        <target>crwdns423737:0crwdne423737:0</target>
       </trans-unit>
     </body>
   </file>
